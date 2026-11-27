@@ -594,7 +594,21 @@
 <div id="secret" class="secret" role="dialog" aria-modal="true" aria-labelledby="secret-title" hidden>
   <canvas id="secret-canvas" aria-hidden="true"></canvas>
   <div class="secret-text" id="secret-text"><h2 id="secret-title" class="visually-hidden">The secret constellation</h2></div>
-  <button class="btn secret-close" type="button" id="secret-close">back to the little world</button>
+  <div class="secret-actions"><button class="btn secret-more" type="button" id="secret-more" hidden></button>
+  <button class="btn secret-close" type="button" id="secret-close">back to the little world</button></div>
+</div>
+
+<div id="montage" class="montage" role="dialog" aria-modal="true" aria-label="A little montage of Kunj" hidden>
+  <div class="montage-bokeh" aria-hidden="true"></div>
+  <p class="montage-intro hand" id="montage-intro"></p>
+  <div class="montage-stage" id="montage-stage"></div>
+  <div class="montage-finale" id="montage-finale"></div>
+  <div class="montage-grain" aria-hidden="true"></div>
+  <div class="montage-actions" id="montage-actions">
+    <button class="btn" type="button" id="montage-again">watch again ↺</button>
+    <button class="btn" type="button" id="montage-back">back to the little world</button>
+  </div>
+  <button class="montage-x" type="button" id="montage-x" aria-label="Close the montage">×</button>
 </div>
 
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
@@ -607,5 +621,6 @@
 <script src="js/games.js"></script>
 <script src="js/app.js"></script>
 <script src="js/lively.js"></script>
+<script src="js/montage.js"></script>
 </body>
 </html>

@@ -58,6 +58,14 @@ You never need to touch the other files.
 
 After editing, refresh the page. If you've deployed it, re-upload the folder.
 
+## The star montage
+
+After all 7 stars are found and the constellation message finishes, a **"one more thing… ♡"** button opens a 20-second montage: her photos drop in as polaroids, in time with the song clip.
+
+- Photos: `assets/photos/montage/01.jpg` … `19.jpg`. They have a warm film edit, and their location data has been stripped.
+- Song: `assets/music/stars-song.mp3`, already cut to 0:30–0:50 with fades.
+- Captions, order and the closing lines are under `montage` in `js/content.js`.
+
 ## Resetting progress (for testing)
 
 Open the browser console and run:

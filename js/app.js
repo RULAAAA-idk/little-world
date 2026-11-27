@@ -264,10 +264,10 @@
     sec.hidden = false; document.body.classList.add("locked");
     const C = K.constellation;
     txt.innerHTML = `<h2 id="secret-title" class="visually-hidden">The secret constellation</h2>` + C.lines.map((l, i) => `<p class="${i === 0 ? "first" : ""}">${esc(l)}</p>`).join("") + `<p class="sign">${esc(C.sign)}</p>`;
-    closeB.classList.remove("show");
+    closeB.classList.remove("show"); const mb = $("#secret-more"); if (mb) mb.classList.remove("show");
     const ps = $$("p", txt);
     ps.forEach((p, i) => setTimeout(() => p.classList.add("show"), 1600 + i * (reducedMotion ? 200 : 1500)));
-    setTimeout(() => closeB.classList.add("show"), 1600 + ps.length * (reducedMotion ? 200 : 1500));
+    setTimeout(() => { closeB.classList.add("show"); const m = $("#secret-more"); if (m && K.montage) { m.hidden = false; m.textContent = K.montage.button; requestAnimationFrame(() => m.classList.add("show")); m.focus({ preventScroll: true }); } }, 1600 + ps.length * (reducedMotion ? 200 : 1500));
     closeB.focus({ preventScroll: true });
     // draw the constellation — seven stars, joined one by one
     const cv = $("#secret-canvas"), ctx = cv.getContext("2d");
@@ -416,4 +416,6 @@
     document.addEventListener("visibilitychange", () => { if (!ctx || !api.on || audio) return; document.hidden ? ctx.suspend() : ctx.resume(); });
     return api;
   })();
+  window.KW.music = music;
+  window.KW.closeSecret = () => $("#secret-close").click();
 })();

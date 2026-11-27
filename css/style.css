@@ -491,3 +491,55 @@ body.on-dark .petal{background:#fff3b0!important;border-radius:50%;width:4px!imp
 .hidden-star.found{animation:found-glow 2.4s ease-in-out infinite}
 @keyframes found-glow{50%{filter:drop-shadow(0 0 10px #ffd76a)}}
 @media (prefers-reduced-motion: reduce){.petal-layer,.buddy{display:none}.chapter-text h3 .ltr{opacity:1;transform:none}}
+
+/* ================= the star montage ================= */
+.secret-actions{position:relative;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin-top:1.5rem}
+.secret-actions .secret-close{margin-top:0}
+.secret-more{opacity:0;transition:opacity 1s .4s;background:#ffd9e2;animation:more-glow 2.4s ease-in-out infinite}
+.secret-more.show{opacity:1}
+@keyframes more-glow{50%{box-shadow:3px 4px 0 var(--ink),0 0 26px 6px rgba(255,200,220,.6)}}
+.montage{position:fixed;inset:0;z-index:99;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#3a2b3d,#160f1c 75%);color:#fff7ee;opacity:0;transition:opacity .8s}
+.montage[hidden]{display:none}
+.montage.open{opacity:1}
+.montage.flash::after{content:"";position:absolute;inset:0;background:#fff;animation:flash .5s ease-out forwards;pointer-events:none;z-index:5}
+@keyframes flash{from{opacity:.75}to{opacity:0}}
+.montage-bokeh{position:absolute;inset:-10%;background:
+  radial-gradient(circle at 12% 20%,rgba(255,190,140,.22) 0 3%,transparent 9%),
+  radial-gradient(circle at 82% 16%,rgba(255,160,190,.2) 0 4%,transparent 10%),
+  radial-gradient(circle at 70% 78%,rgba(207,194,232,.2) 0 3%,transparent 9%),
+  radial-gradient(circle at 24% 82%,rgba(243,221,155,.18) 0 4%,transparent 10%),
+  radial-gradient(circle at 50% 50%,rgba(255,210,170,.12) 0 10%,transparent 30%);
+  filter:blur(6px);animation:bokeh 14s ease-in-out infinite alternate}
+@keyframes bokeh{to{transform:translate(3%,-2%) scale(1.06)}}
+.montage-grain{position:absolute;inset:0;pointer-events:none;opacity:.12;mix-blend-mode:overlay;z-index:4;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .5s steps(3) infinite}
+@keyframes grain{33%{transform:translate(-2%,1%)}66%{transform:translate(1%,-2%)}}
+.montage-intro{position:absolute;top:44%;left:0;right:0;text-align:center;font-size:clamp(1.6rem,5vw,2.4rem);margin:0;transition:opacity .8s, transform .8s;z-index:3;padding:0 1rem}
+.montage-intro.gone{opacity:0;transform:translateY(-20px)}
+.montage-stage{position:absolute;inset:0;z-index:2}
+.pol{position:absolute;left:50%;top:47%;margin:0;width:min(66vw,340px,40vh);background:#fffaf1;padding:10px 10px 0;box-shadow:0 18px 40px -12px rgba(0,0,0,.7);
+  transform:translate(-50%,-170%) rotate(calc(var(--r) * 2.5)) scale(1.25);opacity:0;
+  transition:transform .65s cubic-bezier(.34,1.4,.64,1), opacity .35s ease, filter .6s}
+.pol-img{aspect-ratio:4/5;overflow:hidden;background:#2a2030}
+.pol-img img{width:100%;height:100%;object-fit:cover;display:block}
+.pol figcaption{font-size:1.35rem;color:#4a3b4f;text-align:center;padding:.25em .3em .45em;line-height:1.1;min-height:2.1em}
+.pol.hero{transform:translate(-50%,-50%) rotate(calc(var(--r) / 3)) scale(1);opacity:1;z-index:3}
+.pol.hero .pol-img img{animation:kenburns 2.6s ease-out forwards}
+@keyframes kenburns{from{transform:scale(1.14) translate(1.5%,1%)}to{transform:scale(1)}}
+.pol.settled{transform:translate(calc(-50% + var(--px)),calc(-50% + var(--py))) rotate(var(--r)) scale(.4);opacity:.9;z-index:1}
+.pol.settled.faded{opacity:0}
+.pol.settled.dim{opacity:.35;filter:blur(1px)}
+.pol.finale.hero{width:min(74vw,380px,44vh);transform:translate(-50%,-60%) rotate(-2deg) scale(1);transition-duration:.9s}
+.pol.finale.hero::before{content:"";position:absolute;inset:-14px;border-radius:6px;box-shadow:0 0 60px 14px rgba(255,214,170,.35);z-index:-1}
+.montage-finale{position:absolute;left:0;right:0;bottom:max(9vh,90px);text-align:center;z-index:3;padding:0 1rem;opacity:0;transform:translateY(14px);transition:opacity 1.2s, transform 1.2s}
+.montage-finale.show{opacity:1;transform:none}
+.montage-finale p{margin:.1em 0;font-family:var(--display);font-style:italic;font-size:clamp(1.5rem,4.6vw,2.2rem);text-shadow:0 2px 16px rgba(0,0,0,.6)}
+.montage-finale p.small{font-family:var(--hand);font-style:normal;font-size:clamp(1.4rem,4vw,1.9rem);color:#ffd9e2}
+.montage-actions{position:absolute;left:0;right:0;bottom:max(1.4rem,env(safe-area-inset-bottom));display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;z-index:6;opacity:0;pointer-events:none;transition:opacity .8s}
+.montage-actions.show{opacity:1;pointer-events:auto}
+.montage-actions .btn{font-size:.95rem;padding:.5em 1.1em}
+.montage-x{position:absolute;top:max(.6rem,env(safe-area-inset-top));right:.8rem;z-index:7;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:1.8rem;line-height:1}
+@media (max-height:700px){.montage-finale{bottom:76px}.pol.finale.hero{transform:translate(-50%,-64%) rotate(-2deg)}}
+.montage.calm .pol{transition:opacity .6s}.montage.calm .pol.settled{opacity:0}.montage.calm .pol.hero .pol-img img{animation:none}
+.secret .btn,.montage .btn{color:var(--ink);text-shadow:none}
+@media (max-width:560px){.secret{padding-top:16vh}}
