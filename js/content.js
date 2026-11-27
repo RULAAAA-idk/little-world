@@ -487,7 +487,7 @@ window.KUNJ = {
 
   /* ---------------------------------------------------------------
      THE STAR VIDEO — plays after she finds all 7 stars.
-     A 20-second cinematic edit of her photos, set to the song (0:30–0:50).
+     A 20-second cinematic edit of her photos and clips, set to the song (0:30–0:50).
      To swap it, replace the files in assets/video/.
      --------------------------------------------------------------- */
   montage: {
