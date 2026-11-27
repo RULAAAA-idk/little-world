@@ -486,36 +486,14 @@ window.KUNJ = {
   },
 
   /* ---------------------------------------------------------------
-     THE STAR MONTAGE — plays after she finds all 7 stars.
-     Photos live in assets/photos/montage/ (01.jpg … 19.jpg). Captions are
-     optional — leave "" for none. The last photo is the big finale.
+     THE STAR VIDEO — plays after she finds all 7 stars.
+     A 20-second cinematic edit of her photos, set to the song (0:30–0:50).
+     To swap it, replace the files in assets/video/.
      --------------------------------------------------------------- */
   montage: {
-    song: "assets/music/stars-song.mp3",   // already trimmed to the 0:30–0:50 part
-    button: "one more thing… ♡",
-    intro: "a few of my favourite pictures of you",
-    photos: [
-      { src: "assets/photos/montage/01.jpg", caption: "once upon a time…" },
-      { src: "assets/photos/montage/02.jpg", caption: "" },
-      { src: "assets/photos/montage/03.jpg", caption: "that smile" },
-      { src: "assets/photos/montage/04.jpg", caption: "" },
-      { src: "assets/photos/montage/05.jpg", caption: "pretty in pink" },
-      { src: "assets/photos/montage/06.jpg", caption: "" },
-      { src: "assets/photos/montage/07.jpg", caption: "selfie queen" },
-      { src: "assets/photos/montage/08.jpg", caption: "up in the clouds" },
-      { src: "assets/photos/montage/09.jpg", caption: "" },
-      { src: "assets/photos/montage/10.jpg", caption: "elegant, obviously" },
-      { src: "assets/photos/montage/11.jpg", caption: "" },
-      { src: "assets/photos/montage/12.jpg", caption: "golden hour" },
-      { src: "assets/photos/montage/13.jpg", caption: "this one. just look." },
-      { src: "assets/photos/montage/14.jpg", caption: "" },
-      { src: "assets/photos/montage/15.jpg", caption: "too cool" },
-      { src: "assets/photos/montage/16.jpg", caption: "" },
-      { src: "assets/photos/montage/17.jpg", caption: "finding her voice" },
-      { src: "assets/photos/montage/18.jpg", caption: "Madam Vice Chairperson ✦" },
-      { src: "assets/photos/montage/19.jpg", caption: "" }
-    ],
-    finale: ["You, exactly as you are.", "Always worth celebrating ♡"]
+    video: "assets/video/kunj-flashback.mp4",
+    poster: "assets/video/kunj-flashback-poster.jpg",
+    button: "one more thing… ♡"
   },
 
   /* ---------------------------------------------------------------

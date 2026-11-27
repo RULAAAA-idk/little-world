@@ -598,17 +598,15 @@
   <button class="btn secret-close" type="button" id="secret-close">back to the little world</button></div>
 </div>
 
-<div id="montage" class="montage" role="dialog" aria-modal="true" aria-label="A little montage of Kunj" hidden>
-  <div class="montage-bokeh" aria-hidden="true"></div>
-  <p class="montage-intro hand" id="montage-intro"></p>
-  <div class="montage-stage" id="montage-stage"></div>
-  <div class="montage-finale" id="montage-finale"></div>
-  <div class="montage-grain" aria-hidden="true"></div>
+<div id="montage" class="montage" role="dialog" aria-modal="true" aria-label="A little film for Kunj" hidden>
+  <div class="montage-backdrop" id="montage-backdrop" aria-hidden="true"></div>
+  <video id="montage-video" class="montage-video" playsinline preload="none"></video>
+  <div class="montage-tap hand" id="montage-tap" hidden>tap to play ♡</div>
   <div class="montage-actions" id="montage-actions">
     <button class="btn" type="button" id="montage-again">watch again ↺</button>
     <button class="btn" type="button" id="montage-back">back to the little world</button>
   </div>
-  <button class="montage-x" type="button" id="montage-x" aria-label="Close the montage">×</button>
+  <button class="montage-x" type="button" id="montage-x" aria-label="Close the video">×</button>
 </div>
 
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
