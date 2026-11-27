@@ -139,25 +139,41 @@
   (function moreThan() {
     const M = K.moreThan, list = $("#convo"), replies = $("#convo-replies");
     $("#more-title").textContent = M.title; $("#more-intro").textContent = M.intro;
-    let i = 0;
-    function next() {
+    let i = 0, busy = false;
+    const wait = (ms) => new Promise(r => setTimeout(r, reducedMotion ? 0 : ms));
+    const scrollIn = (el) => { const r = el.getBoundingClientRect(); if (r.bottom > innerHeight - 40) el.scrollIntoView({ block: "nearest", behavior: reducedMotion ? "auto" : "smooth" }); };
+    async function typing(ms) {
+      list.insertAdjacentHTML("beforeend", `<li class="typing" aria-hidden="true"><span></span><span></span><span></span></li>`);
+      const t = list.lastElementChild; scrollIn(t);
+      await wait(ms); t.remove();
+    }
+    function say(html, cls) { list.insertAdjacentHTML("beforeend", `<li class="${cls}">${html}</li>`); scrollIn(list.lastElementChild); }
+    async function next(first) {
+      replies.innerHTML = "";
+      if (!first) await typing(900);
       if (i < M.reminders.length) {
-        list.insertAdjacentHTML("beforeend", `<li class="msg">${esc(M.reminders[i])}</li>`);
-        i++;
-        const opts = shuffle(M.replies).slice(0, 2);
-        replies.innerHTML = opts.map(o => `<button type="button">${esc(o)}</button>`).join("");
+        const r = M.reminders[i++];
+        say(esc(r.text), "msg");
+        replies.innerHTML = r.replies.map((x, k) => `<button type="button" data-k="${k}">${esc(x.say)}</button>`).join("");
       } else {
-        list.insertAdjacentHTML("beforeend", `<li class="msg closing">${esc(M.closing)}</li>`);
-        replies.innerHTML = `<button type="button" data-restart>read them again from the top</button>`;
+        say(esc(M.closing), "msg closing");
+        replies.innerHTML = `<button type="button" data-restart>start the conversation again</button>`;
       }
     }
-    replies.addEventListener("click", e => {
-      const b = e.target.closest("button"); if (!b) return;
-      if (b.hasAttribute("data-restart")) { list.innerHTML = ""; i = 0; next(); return; }
-      list.insertAdjacentHTML("beforeend", `<li class="reply">${esc(b.textContent)}</li>`);
-      setTimeout(next, reducedMotion ? 0 : 500);
+    replies.addEventListener("click", async e => {
+      const b = e.target.closest("button"); if (!b || busy) return;
+      if (b.hasAttribute("data-restart")) { list.innerHTML = ""; i = 0; next(true); return; }
+      busy = true;
+      const r = M.reminders[i - 1].replies[+b.dataset.k];
+      replies.innerHTML = "";
+      say(esc(r.say), "reply");
+      await typing(1100);
+      say(esc(r.answer), "msg answer");
+      await wait(700);
+      await next();
+      busy = false;
     });
-    next();
+    next(true);
   })();
 
   /* ---------------- the little happiness button ---------------- */

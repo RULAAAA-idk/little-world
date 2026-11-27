@@ -428,3 +428,66 @@ body.no-motion *, body.no-motion *::before{animation-play-state:paused}
 @media (max-width:420px){.envelope .label{font-size:1.02rem}.envelopes{gap:1.2rem .8rem}}
 /* the secret: give the constellation its own sky above the words */
 .secret{justify-content:flex-start;padding-top:24vh}
+
+/* ================= conversation: typing + answers ================= */
+.convo li.msg.answer{background:#fdf1f4;border-radius:16px 4px 16px 16px;transform:none!important;font-size:1.02em}
+.convo li.typing{display:flex;gap:5px;padding:.7em 1em;background:#fffaf1;border-radius:4px 16px 16px 16px;width:max-content;box-shadow:2px 3px 0 rgba(74,59,79,.12)}
+.convo li.typing span{width:7px;height:7px;border-radius:50%;background:var(--ink-soft);animation:dots 1s ease-in-out infinite}
+.convo li.typing span:nth-child(2){animation-delay:.15s}.convo li.typing span:nth-child(3){animation-delay:.3s}
+@keyframes dots{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-5px);opacity:1}}
+.replies button{animation:fadeup .5s var(--ease) both}
+.replies button:nth-child(2){animation-delay:.08s}.replies button:nth-child(3){animation-delay:.16s}
+
+/* ================= lively bits ================= */
+.petal-layer{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
+.petal{position:absolute;top:-30px;border-radius:80% 0 80% 0;opacity:.75;animation:petal-fall linear infinite,petal-sway ease-in-out infinite alternate;transition:background .8s, box-shadow .8s, border-radius .8s}
+@keyframes petal-fall{to{top:105vh}}
+@keyframes petal-sway{from{transform:translateX(-24px) rotate(-30deg)}to{transform:translateX(24px) rotate(40deg)}}
+body.on-dark .petal{background:#fff3b0!important;border-radius:50%;width:4px!important;height:4px!important;box-shadow:0 0 8px 2px rgba(255,230,140,.7)}
+.trail,.tap-heart{position:fixed;z-index:98;pointer-events:none;font-size:12px;color:#e79aab;transform:translate(-50%,-50%);animation:trail 1s ease-out forwards}
+.tap-heart{font-size:18px;color:#e79aab}
+.trail:nth-child(odd){color:#d9a94a}
+@keyframes trail{to{transform:translate(calc(-50% + var(--dx)),-40px) scale(.4);opacity:0}}
+.buddy{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:-80px;z-index:35;width:64px;height:64px;border:0;background:none;padding:0;transition:transform .6s cubic-bezier(.34,1.56,.64,1)}
+.buddy svg{width:64px;height:64px;filter:drop-shadow(0 4px 6px rgba(74,59,79,.25))}
+.buddy.up{transform:translateY(-82px)}
+.buddy.up svg{animation:buddy-bob 2s ease-in-out infinite}
+@keyframes buddy-bob{50%{transform:rotate(-6deg) translateY(-3px)}}
+.buddy-bubble{position:absolute;left:58px;bottom:44px;background:#fffaf1;border:2px solid var(--ink);border-radius:14px 14px 14px 4px;padding:.15em .7em;font-size:1.2rem;white-space:nowrap;max-width:min(70vw,280px);white-space:normal;width:max-content;text-align:left;opacity:0;transform:scale(.6);transform-origin:0 100%;transition:opacity .3s .3s, transform .3s .3s;color:var(--ink)}
+.buddy.up .buddy-bubble{opacity:1;transform:scale(1)}
+.confetti{position:fixed;width:9px;height:6px;z-index:97;pointer-events:none;animation:confetti 2.2s cubic-bezier(.2,.6,.4,1) forwards}
+@keyframes confetti{40%{transform:translate(var(--x),var(--y)) rotate(calc(var(--r) / 2))}100%{transform:translate(calc(var(--x) * 1.3),60vh) rotate(var(--r));opacity:0}}
+.squiggle{display:block;width:min(260px,60%);height:16px;margin:-.2em auto .4em;overflow:visible}
+.conversation .squiggle{margin-left:0}
+.squiggle path{fill:none;stroke:var(--rose);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s var(--ease) .2s}
+.squiggle.drawn path{stroke-dashoffset:0}
+.chapter-text h3 .ltr{display:inline-block;opacity:0;transform:translateY(14px) rotate(6deg);transition:opacity .5s ease, transform .6s cubic-bezier(.34,1.56,.64,1)}
+.chapter.in h3 .ltr{opacity:1;transform:none}
+.chapter-text h3 .ltr:hover{color:var(--rose);transform:translateY(-4px) rotate(-6deg);transition-delay:0s!important}
+.scene,.scrapbook,.video-frame{transform:perspective(900px) translateY(var(--py,0)) rotate(var(--rot,0deg)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s ease-out}
+.scrapbook{--rot:-1.2deg}.video-frame{--rot:1.5deg}
+.smile-btn.nudge{animation:nudge .9s ease}
+@keyframes nudge{15%{transform:rotate(-4deg)}30%{transform:rotate(4deg) scale(1.03)}45%{transform:rotate(-3deg)}60%{transform:rotate(2deg)}75%{transform:none}}
+
+/* scene micro-animations */
+.scene g[filter="url(#wash)"]{animation:wash-drift 18s ease-in-out infinite alternate}
+@keyframes wash-drift{to{transform:translateX(26px)}}
+.scene-1 use[href="#girl"]{animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{50%{transform:translate(150px,184px) scale(.62,.635)}}
+.scene-1 use[href="#girl"]{transform:translate(150px,186px) scale(.62)}
+.scene-2 use[href="#girl"]{animation:hop 2.6s ease-in-out infinite}
+@keyframes hop{0%,70%,100%{transform:translate(200px,176px) scale(.6)}80%{transform:translate(200px,168px) scale(.6)}}
+.scene-2 use[href="#girl"]{transform:translate(200px,176px) scale(.6)}
+.scene-1 circle[r="26"],.entrance-scene circle[r="80"]{animation:pulse 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.shop-sign{animation:swing 3.5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
+@keyframes swing{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.scene-4 svg rect[fill="#cfc2e8"],.scene-4 svg rect[fill="#bcd6e8"]{animation:box-hop 4s ease-in-out infinite}
+.scene-4 svg rect[fill="#bcd6e8"]{animation-delay:-2s}
+@keyframes box-hop{0%,85%,100%{transform:translateY(0)}90%{transform:translateY(-6px)}}
+.room-scene path[stroke="#7ea06e"]{animation:sway 5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.envelope:hover .seal{animation:wiggle .6s ease}
+.game-tab:hover,.tool:hover,.opt:hover{transform:translateY(-2px) rotate(-1deg)}
+.hidden-star.found{animation:found-glow 2.4s ease-in-out infinite}
+@keyframes found-glow{50%{filter:drop-shadow(0 0 10px #ffd76a)}}
+@media (prefers-reduced-motion: reduce){.petal-layer,.buddy{display:none}.chapter-text h3 .ltr{opacity:1;transform:none}}

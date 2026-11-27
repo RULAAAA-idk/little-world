@@ -124,24 +124,76 @@ window.KUNJ = {
 
   /* ---------------------------------------------------------------
      YOU ARE MORE THAN EVERYTHING YOU DO
-     Each reminder has a few soft "replies" she can tap to move on.
+     A gentle back-and-forth. Each reminder has its own replies she can
+     pick, and each reply gets its own answer.
+       { text: "the reminder",
+         replies: [ { say: "what she taps", answer: "what the room says back" }, ... ] }
      --------------------------------------------------------------- */
   moreThan: {
     title: "You are more than everything you do.",
-    intro: "Come sit for a minute. No tasks here. Nothing to finish. Just a few things I want you to hear.",
+    intro: "Come sit for a minute. No tasks here. Nothing to finish. Just a few things I want you to hear — and you can talk back.",
     reminders: [
-      "You don't have to achieve something today to deserve a good day.",
-      "You are allowed to rest without feeling guilty.",
-      "Not everyone needs something from you all the time.",
-      "You can be strong and still need someone to support you.",
-      "You don't have to be the happiest person in the room.",
-      "Your worth doesn't disappear on the days you accomplish nothing.",
-      "You deserve kindness, especially from yourself.",
-      "You are allowed to change your mind, make mistakes and begin again.",
-      "Please don't measure your entire life by one difficult week.",
-      "You are not falling behind. You're living your own life."
+      { text: "You don't have to achieve something today to deserve a good day.",
+        replies: [
+          { say: "but i didn't do anything today", answer: "Then today was a rest day. Those are allowed to be good days too." },
+          { say: "what if i feel lazy?", answer: "Resting isn't being lazy. And even the laziest days get to be nice ones." },
+          { say: "okay. good day it is.", answer: "That's the spirit. Go and have it." }
+        ] },
+      { text: "You are allowed to rest without feeling guilty.",
+        replies: [
+          { say: "even when there's so much to do?", answer: "Especially then. A tired you does everything the hard way. A rested you is still you — just kinder to yourself." },
+          { say: "easier said than done", answer: "True. So start small: ten guilt-free minutes. That counts. It really does." },
+          { say: "okay, nap time", answer: "Excellent decision. Highly recommended by cats everywhere." }
+        ] },
+      { text: "Not everyone needs something from you all the time.",
+        replies: [
+          { say: "it kinda feels like they do", answer: "It can. But the people who really care about you also just like having you around — no task attached." },
+          { say: "but i like helping people", answer: "I know. It's one of the loveliest things about you. Just keep a little bit of you for you." },
+          { say: "that's actually a relief", answer: "Good. Hold on to that one." }
+        ] },
+      { text: "You can be strong and still need someone to support you.",
+        replies: [
+          { say: "i don't like asking for help", answer: "Most strong people don't. But letting someone in isn't weakness. It's trust." },
+          { say: "who would i even ask?", answer: "Someone who's already rooting for you. There are more of them than you think. (Hi. 👋)" },
+          { say: "okay. i'll remember that", answer: "Please do. Leaning on people is allowed." }
+        ] },
+      { text: "You don't have to be the happiest person in the room.",
+        replies: [
+          { say: "but people expect me to be", answer: "The people who matter would rather you be real than perform being okay." },
+          { say: "some days i'm just not", answer: "That's alright. Quiet days are still yours, and you're welcome here exactly as you are." },
+          { say: "phew. okay.", answer: "Exactly. Breathe out. No performance needed here." }
+        ] },
+      { text: "Your worth doesn't disappear on the days you accomplish nothing.",
+        replies: [
+          { say: "it feels like it does", answer: "Feelings aren't always facts. You're worth exactly as much on a slow Sunday as on your biggest day." },
+          { say: "even on lazy sundays?", answer: "Especially on lazy Sundays. Those are elite days." },
+          { say: "i needed to hear that", answer: "I know. That's why it's here." }
+        ] },
+      { text: "You deserve kindness, especially from yourself.",
+        replies: [
+          { say: "i'm kinda hard on myself", answer: "I've noticed. Try talking to yourself the way you'd talk to a friend who's having a rough day." },
+          { say: "how do i even start?", answer: "Next time something goes wrong, try \"that's okay, I'm learning\" instead of the usual. That's it. That's the start." },
+          { say: "i'll try", answer: "That's all anyone can do. Trying counts." }
+        ] },
+      { text: "You are allowed to change your mind, make mistakes and begin again.",
+        replies: [
+          { say: "what if i keep messing up?", answer: "Then you keep beginning again. There's no limit on fresh starts. None at all." },
+          { say: "even big mistakes?", answer: "Even big ones. You're a person, not a finished product." },
+          { say: "okay, fresh start", answer: "Fresh page. Fresh start. Go on." }
+        ] },
+      { text: "Please don't measure your entire life by one difficult week.",
+        replies: [
+          { say: "it's been a really bad week", answer: "I'm sorry. That's real, and it's hard. But it's one week out of a whole life — and it will pass." },
+          { say: "what if it's more than a week?", answer: "Then be extra gentle with yourself, and please talk to someone you trust. You don't have to carry it alone." },
+          { say: "one week isn't everything", answer: "Exactly. Zoom out a little. Look how far you've come." }
+        ] },
+      { text: "You are not falling behind. You're living your own life.",
+        replies: [
+          { say: "everyone else seems so ahead", answer: "You're comparing their highlights with your behind-the-scenes. That's never a fair fight." },
+          { say: "but what if i am behind?", answer: "Behind who? There's no single timeline everyone's on. Yours is allowed to look like yours." },
+          { say: "my own pace. got it.", answer: "Your own pace. Your own life. It suits you." }
+        ] }
     ],
-    replies: ["okay.", "i'll try.", "noted ♡", "hmm. fair.", "okay, okay.", "i needed that"],
     closing: "That's all. You can stay here as long as you like. The chair's comfy and the sun isn't going anywhere."
   },
 
