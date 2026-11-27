@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>the little world of Kunj ♡</title>
+<meta name="description" content="A little world, made by hand, for Kunj.">
+<meta name="theme-color" content="#f6ecdc">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 28s-11-6.5-11-14a6 6 0 0 1 11-3.3A6 6 0 0 1 27 14c0 7.5-11 14-11 14z' fill='%23e79aab'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ shared SVG pieces (filters + reusable drawings) ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- makes clean vector lines wobble like ink -->
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/>
+    </filter>
+    <!-- watercolour blob edges -->
+    <filter id="wash" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="2" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="22"/>
+      <feGaussianBlur stdDeviation="2.2"/>
+    </filter>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+
+    <!-- the cottage (used at the start and the end) -->
+    <g id="cottage">
+      <ellipse cx="0" cy="8" rx="150" ry="16" fill="#3e3a5c" opacity=".25"/>
+      <g filter="url(#rough)" stroke="#4a3b4f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="-95" y="-120" width="190" height="128" fill="#f4e6cf"/>
+        <path d="M-118 -112 L0 -205 L118 -112 Z" fill="#c98f8f"/>
+        <path d="M-96 -128 Q-50 -138 0 -186 M20 -170 Q60 -140 96 -128" fill="none" stroke-width="1.6" opacity=".5"/>
+        <rect x="48" y="-210" width="26" height="52" fill="#b47a76"/>
+        <rect x="-22" y="-62" width="44" height="70" rx="20" fill="#9b6a5c"/>
+        <circle cx="12" cy="-26" r="3" fill="#f3dd9b" stroke="none"/>
+        <g class="win">
+          <rect x="-78" y="-96" width="42" height="40" rx="4" fill="#ffd98a"/>
+          <path d="M-57 -96 v40 M-78 -76 h42" fill="none" stroke-width="2"/>
+        </g>
+        <g class="win">
+          <rect x="36" y="-96" width="42" height="40" rx="4" fill="#ffd98a"/>
+          <path d="M57 -96 v40 M36 -76 h42" fill="none" stroke-width="2"/>
+        </g>
+        <path d="M-80 -54 q8 10 16 0 q8 10 16 0 M40 -54 q8 10 16 0 q8 10 16 0" fill="none" stroke="#7ea06e" stroke-width="5"/>
+      </g>
+      <g class="win-glow" opacity=".55">
+        <rect x="-82" y="-100" width="50" height="48" fill="#ffcf6a" filter="url(#glow)"/>
+        <rect x="32" y="-100" width="50" height="48" fill="#ffcf6a" filter="url(#glow)"/>
+      </g>
+      <path class="smoke" d="M61 -214 q-12 -18 4 -32 q14 -12 0 -30" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".5"/>
+    </g>
+
+    <!-- the girl, from behind (simple, unspecific — she can be anyone's daydream) -->
+    <g id="girl">
+      <g filter="url(#rough)" stroke="#4a3b4f" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M-20 70 L-26 10 Q0 -6 26 10 L20 70 Z" fill="#e79aab"/>
+        <path d="M-18 70 v22 M18 70 v22" fill="none"/>
+        <circle cx="0" cy="-12" r="17" fill="#4a3b4f"/>
+        <circle cx="0" cy="-34" r="8" fill="#4a3b4f"/>
+        <path d="M-6 -28 q6 -4 12 0" stroke="#f3dd9b" fill="none" stroke-width="3"/>
+      </g>
+    </g>
+
+    <!-- small hidden star -->
+    <symbol id="tiny-star" viewBox="-12 -12 24 24">
+      <path d="M0 -10 L2.6 -3 L10 -3 L4 1.6 L6.2 9 L0 4.6 L-6.2 9 L-4 1.6 L-10 -3 L-2.6 -3 Z" fill="#ffe7a3" stroke="#d9a94a" stroke-width="1.2" stroke-linejoin="round"/>
+    </symbol>
+
+    <!-- memory-game & misc icons -->
+    <symbol id="i-gift" viewBox="0 0 48 48"><g stroke="#4a3b4f" stroke-width="2.2" stroke-linejoin="round"><rect x="8" y="20" width="32" height="22" fill="#f2c4ce"/><rect x="6" y="14" width="36" height="8" fill="#e79aab"/><path d="M24 14v28" stroke="#cfc2e8" stroke-width="5"/><path d="M24 14c-6-10-14-4-8 0zM24 14c6-10 14-4 8 0z" fill="#cfc2e8"/></g></symbol>
+    <symbol id="i-flower" viewBox="0 0 48 48"><g stroke="#4a3b4f" stroke-width="2"><path d="M24 30v14" stroke="#7ea06e" stroke-width="3"/><g fill="#f3dd9b"><circle cx="24" cy="12" r="7"/><circle cx="33" cy="19" r="7"/><circle cx="29" cy="29" r="7"/><circle cx="19" cy="29" r="7"/><circle cx="15" cy="19" r="7"/></g><circle cx="24" cy="21" r="5" fill="#e79aab"/></g></symbol>
+    <symbol id="i-star" viewBox="0 0 48 48"><path d="M24 5l5.5 12.5 13.5 1-10.5 9 3.5 13.5L24 34l-12 7 3.5-13.5L5 18.5l13.5-1z" fill="#f3dd9b" stroke="#4a3b4f" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 48 48"><path d="M30 6a18 18 0 1 0 12 28A15 15 0 0 1 30 6z" fill="#cfc2e8" stroke="#4a3b4f" stroke-width="2.2"/><circle cx="20" cy="22" r="2" fill="#4a3b4f"/><path d="M17 30q4 3 8 0" stroke="#4a3b4f" stroke-width="2" fill="none"/></symbol>
+    <symbol id="i-cat" viewBox="0 0 48 48"><g stroke="#4a3b4f" stroke-width="2.2" stroke-linejoin="round"><path d="M10 40c0-14 4-22 14-22s14 8 14 22z" fill="#f6d9b8"/><path d="M12 20l2-12 8 8M36 20l-2-12-8 8" fill="#f6d9b8"/><circle cx="24" cy="22" r="12" fill="#f6d9b8"/><circle cx="19" cy="21" r="1.6" fill="#4a3b4f"/><circle cx="29" cy="21" r="1.6" fill="#4a3b4f"/><path d="M22 26q2 2 4 0" fill="none"/></g></symbol>
+    <symbol id="i-heart" viewBox="0 0 48 48"><path d="M24 42S6 31 6 18a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 13-18 24-18 24z" fill="#e79aab" stroke="#4a3b4f" stroke-width="2.2"/></symbol>
+    <symbol id="i-ribbon" viewBox="0 0 48 48"><g stroke="#4a3b4f" stroke-width="2.2" stroke-linejoin="round" fill="#b9cfae"><path d="M24 22C14 8 4 14 8 22s16 0 16 0zM24 22c10-14 20-8 16 0s-16 0-16 0z"/><path d="M22 24l-8 18 6-3 3 5 3-18M26 24l8 18-6-3-3 5-3-18"/><circle cx="24" cy="22" r="4"/></g></symbol>
+    <symbol id="i-cloud" viewBox="0 0 48 48"><path d="M12 36a8 8 0 0 1 0-16 11 11 0 0 1 21-3 9 9 0 0 1 3 19z" fill="#bcd6e8" stroke="#4a3b4f" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#story">Skip to the story</a>
+
+<!-- ============================== ENTRANCE ============================== -->
+<div id="entrance" class="entrance" role="dialog" aria-modal="true" aria-labelledby="entrance-title">
+  <svg class="entrance-scene" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#5d5788"/>
+        <stop offset=".45" stop-color="#b6a3cf"/>
+        <stop offset=".75" stop-color="#f2c4ce"/>
+        <stop offset="1" stop-color="#f8dcc0"/>
+      </linearGradient>
+    </defs>
+    <rect width="1200" height="800" fill="url(#dusk)"/>
+    <g class="sky-dots" fill="#fff8e6">
+      <circle cx="120" cy="80" r="1.6"/><circle cx="260" cy="150" r="1.2"/><circle cx="410" cy="60" r="1.8"/>
+      <circle cx="700" cy="110" r="1.3"/><circle cx="880" cy="50" r="1.7"/><circle cx="1040" cy="140" r="1.2"/>
+      <circle cx="1130" cy="70" r="1.5"/><circle cx="560" cy="180" r="1"/><circle cx="330" cy="230" r="1"/>
+    </g>
+    <circle cx="930" cy="170" r="46" fill="#fff4d6" opacity=".95"/>
+    <circle cx="930" cy="170" r="80" fill="#fff4d6" opacity=".15" filter="url(#glow)"/>
+    <g class="drift drift-a" opacity=".85">
+      <g filter="url(#wash)" fill="#fbe8ef"><ellipse cx="200" cy="250" rx="130" ry="34"/><ellipse cx="270" cy="232" rx="70" ry="30"/></g>
+    </g>
+    <g class="drift drift-b" opacity=".7">
+      <g filter="url(#wash)" fill="#efe4fa"><ellipse cx="760" cy="300" rx="150" ry="30"/><ellipse cx="700" cy="285" rx="70" ry="26"/></g>
+    </g>
+    <g class="drift drift-c" opacity=".6">
+      <g filter="url(#wash)" fill="#fdf0e2"><ellipse cx="1050" cy="360" rx="120" ry="24"/></g>
+    </g>
+    <path d="M0 560 Q200 470 420 520 T820 500 T1200 520 V800 H0Z" fill="#9fb795"/>
+    <path d="M0 620 Q300 560 600 600 T1200 590 V800 H0Z" fill="#b9cfae"/>
+    <g filter="url(#rough)" fill="none" stroke="#7e9a70" stroke-width="2.5" stroke-linecap="round">
+      <path d="M160 640 q4 -18 0 -30 M168 640 q6 -14 10 -24 M1010 650 q-4 -16 2 -28 M1018 650 q4 -12 12 -20"/>
+    </g>
+    <path d="M590 800 Q560 720 600 668 Q620 640 600 620" fill="none" stroke="#f3e5c8" stroke-width="34" stroke-linecap="round"/>
+    <use href="#cottage" transform="translate(600 628) scale(.95)"/>
+    <g class="flowers-row">
+      <g transform="translate(470 660)"><circle r="7" fill="#f2c4ce"/><circle r="3" fill="#f3dd9b"/></g>
+      <g transform="translate(500 676)"><circle r="6" fill="#cfc2e8"/><circle r="2.6" fill="#f3dd9b"/></g>
+      <g transform="translate(720 668)"><circle r="7" fill="#f3dd9b"/><circle r="3" fill="#e79aab"/></g>
+      <g transform="translate(748 684)"><circle r="6" fill="#f2c4ce"/><circle r="2.6" fill="#fff"/></g>
+    </g>
+    <g id="entrance-fireflies"></g>
+  </svg>
+  <div class="entrance-text">
+    <h1 id="entrance-title" class="entrance-line hand big" data-i="0"></h1>
+    <p class="entrance-line" data-i="1"></p>
+    <p class="entrance-line" data-i="2"></p>
+    <p class="entrance-line" data-i="3"></p>
+    <button id="enter-btn" class="btn btn-door" type="button"></button>
+  </div>
+</div>
+
+<!-- ============================== TOP BAR ============================== -->
+<header class="topbar" aria-label="Little world controls">
+  <button class="brand" type="button" data-goto="story" aria-label="Back to the start of the story">
+    <span class="hand">the little world of</span> <em>Kunj</em>
+  </button>
+  <div class="topbar-right">
+    <button id="daily-btn" class="chip" type="button" aria-label="Today's little surprise">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2" fill="#f2c4ce" stroke="currentColor" stroke-width="1.6"/><path d="M3 9l9 6 9-6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      <span class="chip-label">today</span><span class="dot" hidden></span>
+    </button>
+    <button id="stars-btn" class="chip" type="button" aria-label="Hidden stars found">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tiny-star" width="24" height="24"/></svg>
+      <span id="stars-count">0/7</span>
+    </button>
+    <button id="music-btn" class="chip" type="button" aria-pressed="false" aria-label="Background music">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="7" cy="18" r="2.6" fill="currentColor"/><circle cx="17" cy="16" r="2.6" fill="currentColor"/></svg>
+      <span class="chip-label">music</span>
+    </button>
+    <button id="map-btn" class="chip" type="button" aria-expanded="false" aria-controls="map">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <span class="chip-label">map</span>
+    </button>
+  </div>
+</header>
+
+<nav id="map" class="map" hidden aria-label="Places in the little world">
+  <p class="hand map-title">where to?</p>
+  <ol>
+    <li><a href="#story">her story</a></li>
+    <li><a href="#more-than">a quiet room</a></li>
+    <li><a href="#garden">the happiness garden</a></li>
+    <li><a href="#smile">a little smile</a></li>
+    <li><a href="#playground">the playground</a></li>
+    <li><a href="#letters">the letter library</a></li>
+    <li><a href="#studio">the creator's corner</a></li>
+    <li><a href="#ending">goodnight</a></li>
+  </ol>
+</nav>
+
+<main id="world" aria-hidden="true">
+
+  <!-- ============================== HER STORY ============================== -->
+  <section id="story" class="story" aria-labelledby="story-title">
+    <header class="section-head center">
+      <p class="eyebrow">an illustrated story</p>
+      <h2 id="story-title" class="display">The girl who didn't know<br><em>how far she could go</em></h2>
+      <p class="hand note-under">(scroll gently ↓)</p>
+    </header>
+
+    <!-- Chapter 1 -->
+    <article class="chapter" id="ch1" data-bg="#f3e8f2">
+      <figure class="scene scene-1">
+        <svg viewBox="0 0 400 300" role="img" aria-label="A girl sitting on a small hill at dawn, looking up at a wide sky">
+          <rect width="400" height="300" fill="#f5e3ea"/>
+          <g filter="url(#wash)"><ellipse cx="300" cy="80" rx="90" ry="40" fill="#f9d6c4" opacity=".8"/><ellipse cx="90" cy="60" rx="80" ry="26" fill="#e6def6"/></g>
+          <circle cx="300" cy="96" r="26" fill="#fbe3b0"/>
+          <path d="M0 230 Q120 170 230 210 T400 200 V300 H0Z" fill="#c8d8bc"/>
+          <path d="M0 260 Q160 230 400 255 V300 H0Z" fill="#b2c9a6"/>
+          <use href="#girl" transform="translate(150 186) scale(.62)"/>
+          <g class="hand-svg" font-family="Caveat" font-size="20" fill="#7a6a85">
+            <text x="96" y="104" class="float-q">?</text><text x="190" y="80" class="float-q d2">?</text><text x="226" y="120" class="float-q d3">?</text>
+          </g>
+          <g filter="url(#rough)" stroke="#7e9a70" stroke-width="2" fill="none"><path d="M40 250 q3 -12 0 -20 M46 250 q4 -9 8 -14 M340 238 q-3 -10 2 -18"/></g>
+        </svg>
+        <button class="hidden-star" data-star="1" style="left:14%;top:14%" aria-label="A tiny hidden star"><svg viewBox="0 0 24 24"><use href="#tiny-star" width="24" height="24"/></svg></button>
+        <div class="photo-slot" data-photo="chapter1"></div>
+      </figure>
+      <div class="chapter-text" data-chapter="0"></div>
+    </article>
+
+    <!-- Chapter 2 -->
+    <article class="chapter flip" id="ch2" data-bg="#eef0e2">
+      <figure class="scene scene-2">
+        <svg viewBox="0 0 400 300" role="img" aria-label="The girl standing on a hilltop, little flowers and birds rising from her words">
+          <rect width="400" height="300" fill="#eef1e1"/>
+          <g filter="url(#wash)"><ellipse cx="200" cy="70" rx="160" ry="40" fill="#fbf1c9"/></g>
+          <path d="M0 240 Q200 150 400 240 V300 H0Z" fill="#b9cfae"/>
+          <use href="#girl" transform="translate(200 176) scale(.6)"/>
+          <g filter="url(#rough)" stroke="#4a3b4f" stroke-width="2" fill="none" stroke-linecap="round">
+            <path d="M222 130 q40 -40 90 -30 q30 10 10 34 q-20 22 -60 12 l-22 14 6 -18" fill="#fffaf0"/>
+          </g>
+          <g class="rise">
+            <circle cx="262" cy="120" r="6" fill="#f2c4ce"/><circle cx="262" cy="120" r="2.4" fill="#f3dd9b"/>
+            <circle cx="288" cy="112" r="5" fill="#cfc2e8"/>
+            <path d="M296 126 l6 -5 6 5" stroke="#4a3b4f" fill="none" stroke-width="1.8"/>
+          </g>
+          <g class="birds" stroke="#4a3b4f" stroke-width="2" fill="none" stroke-linecap="round">
+            <path d="M80 70 q8 -8 14 0 q6 -8 14 0"/><path d="M120 50 q6 -6 11 0 q5 -6 11 0"/><path d="M330 60 q6 -6 11 0 q5 -6 11 0"/>
+          </g>
+        </svg>
+      </figure>
+      <div class="chapter-text" data-chapter="1"></div>
+    </article>
+
+    <!-- Chapter 3 -->
+    <article class="chapter chapter-wide" id="ch3" data-bg="#f6ecdc">
+      <div class="chapter-text" data-chapter="2"></div>
+      <div class="scrapbook">
+        <div class="tape tape-l"></div><div class="tape tape-r"></div>
+        <p class="scrap-label hand">a moment worth keeping —</p>
+        <div id="insta-frame" class="insta-frame">
+          <!-- Fallback preview (always works). The real embed loads on top when the page is online. -->
+          <a class="insta-fallback" href="" target="_blank" rel="noopener" data-link="instagramPost">
+            <svg viewBox="0 0 320 220" aria-hidden="true">
+              <rect width="320" height="220" fill="#fbf3e6"/>
+              <g filter="url(#rough)" stroke="#4a3b4f" stroke-width="2.4" fill="none" stroke-linejoin="round">
+                <path d="M70 170 V96 L160 52 L250 96 V170 Z" fill="#f2e3cc"/>
+                <path d="M60 100 L160 46 L260 100" />
+                <path d="M100 170 v-50 h24 v50 M196 170 v-50 h24 v50 M146 170 v-40 h28 v40" />
+                <path d="M160 46 V18" /><path d="M160 18 l26 8 -26 8" fill="#e79aab"/>
+                <path d="M40 170 H280" />
+              </g>
+              <g transform="translate(262 52)">
+                <circle r="22" fill="#f3dd9b" stroke="#4a3b4f" stroke-width="2"/>
+                <path d="M-10 18 l-6 28 10 -6 6 10 4 -28 M10 18 l6 28 -10 -6 -6 10 -4 -28" fill="#e79aab" stroke="#4a3b4f" stroke-width="1.8"/>
+                <text y="5" text-anchor="middle" font-family="Fraunces" font-style="italic" font-size="12" fill="#4a3b4f">VC</text>
+              </g>
+            </svg>
+            <span class="insta-cta">open her post on Instagram ↗</span>
+          </a>
+          <div class="insta-embed" aria-live="polite"></div>
+        </div>
+        <p class="annotation hand" data-annotation="2"></p>
+      </div>
+    </article>
+
+    <!-- Chapter 4 -->
+    <article class="chapter" id="ch4" data-bg="#fbeef0">
+      <figure class="scene scene-4">
+        <svg viewBox="0 0 400 300" role="img" aria-label="A little illustrated gift shop with wrapped boxes, ribbons and flowers on its shelves">
+          <rect width="400" height="300" fill="#fdf1ef"/>
+          <g filter="url(#rough)" stroke="#4a3b4f" stroke-width="2.4" stroke-linejoin="round">
+            <rect x="40" y="70" width="320" height="200" fill="#f6e9d6"/>
+            <path d="M30 70 h340 l-12 34 h-316z" fill="#fff"/>
+            <path d="M58 70 l-8 34 M100 70 l-4 34 M142 70 v34 M184 70 l2 34 M226 70 l4 34 M268 70 l6 34 M310 70 l8 34 M350 70 l8 34" />
+            <g fill="#f2c4ce"><path d="M42 70 h28 l-6 34 h-28z"/><path d="M114 70 h28 v34 h-30z"/><path d="M184 70 h28 l4 34 h-30z"/><path d="M254 70 h28 l8 34 h-30z"/><path d="M324 70 h28 l10 34 h-30z"/></g>
+            <path d="M60 160 H340 M60 220 H340" fill="none"/>
+            <!-- boxes -->
+            <rect x="72" y="128" width="40" height="32" fill="#cfc2e8"/><path d="M92 128 v32 M72 144 h40" fill="none" stroke="#e79aab" stroke-width="4"/>
+            <rect x="124" y="118" width="34" height="42" fill="#f3dd9b"/><path d="M141 118 v42" fill="none" stroke="#b9cfae" stroke-width="4"/>
+            <rect x="214" y="132" width="50" height="28" fill="#bcd6e8"/><path d="M239 132 v28" fill="none" stroke="#f2c4ce" stroke-width="4"/>
+            <rect x="282" y="122" width="40" height="38" fill="#f2c4ce"/><path d="M302 122 v38 M282 141 h40" fill="none" stroke="#fff" stroke-width="4"/>
+            <rect x="84" y="188" width="56" height="32" fill="#b9cfae"/><path d="M112 188 v32" fill="none" stroke="#f3dd9b" stroke-width="4"/>
+            <path d="M170 220 l10 -34 h44 l10 34z" fill="#d9b48a"/>
+            <rect x="262" y="194" width="44" height="26" fill="#f6d9b8"/><path d="M284 194 v26" fill="none" stroke="#cfc2e8" stroke-width="4"/>
+          </g>
+          <g><circle cx="186" cy="182" r="7" fill="#e79aab"/><circle cx="202" cy="176" r="7" fill="#f3dd9b"/><circle cx="218" cy="182" r="7" fill="#cfc2e8"/></g>
+          <g font-family="Caveat" font-size="15" fill="#4a3b4f"><text x="164" y="58" class="shop-sign">handmade with care</text></g>
+          <path d="M150 260 q50 -12 100 0" stroke="#e79aab" stroke-width="3" fill="none"/>
+        </svg>
+        <button class="hidden-star" data-star="2" style="left:44%;top:34%" aria-label="A tiny hidden star"><svg viewBox="0 0 24 24"><use href="#tiny-star" width="24" height="24"/></svg></button>
+        <div class="photo-slot" data-photo="chapter4"></div>
+      </figure>
+      <div class="chapter-text" data-chapter="3"></div>
+    </article>
+
+    <!-- Hamper builder -->
+    <section id="hamper" class="hamper" aria-labelledby="hamper-title">
+      <header class="section-head center">
+        <p class="eyebrow">come behind the counter</p>
+        <h3 id="hamper-title" class="display small">Build a little hamper</h3>
+        <p class="lede">Pick a box, a ribbon, some flowers and a few extras. Then write the card. (You're the expert here, obviously.)</p>
+      </header>
+      <div class="hamper-grid">
+        <div class="hamper-preview" aria-live="polite">
+          <svg id="hamper-svg" viewBox="0 0 360 340" role="img" aria-label="Your hamper preview"></svg>
+          <p id="hamper-summary" class="hand hamper-summary"></p>
+        </div>
+        <div class="hamper-steps" id="hamper-steps"></div>
+      </div>
+    </section>
+
+    <!-- Chapter 5 -->
+    <article class="chapter flip" id="ch5" data-bg="#eaf1f6">
+      <div class="video-frame">
+        <div class="film-holes"></div>
+        <div class="yt-lite" id="yt-main" data-id="" role="region" aria-label="Her YouTube Short"></div>
+        <div class="film-holes"></div>
+        <a class="yt-out hand" href="" target="_blank" rel="noopener" data-link="youtubeShortUrl">watch it on YouTube ↗</a>
+      </div>
+      <div class="chapter-text" data-chapter="4"></div>
+    </article>
+
+    <!-- Chapter 6 -->
+    <article class="chapter chapter-wide" id="ch6" data-bg="#f4efe2">
+      <figure class="scene scene-6 wide">
+        <svg viewBox="0 0 800 260" role="img" aria-label="A winding path passing a small hill, a college flag, a gift box and a camera, continuing past the horizon">
+          <rect width="800" height="260" fill="#f7f1e3"/>
+          <g filter="url(#wash)"><ellipse cx="640" cy="60" rx="140" ry="34" fill="#fbe6cf"/><ellipse cx="160" cy="50" rx="120" ry="26" fill="#ece4f6"/></g>
+          <path d="M0 200 Q200 150 400 190 T800 170 V260 H0Z" fill="#cddcc2"/>
+          <path class="path-line" d="M30 240 C120 200 160 230 230 200 S360 150 420 190 S560 230 620 170 S730 110 790 120" fill="none" stroke="#c9a77c" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>
+          <g filter="url(#rough)" stroke="#4a3b4f" stroke-width="2.2" stroke-linejoin="round">
+            <path d="M60 230 q30 -40 60 0z" fill="#b9cfae"/>
+            <path d="M250 194 v-56" fill="none"/><path d="M250 138 l30 10 -30 10z" fill="#e79aab"/>
+            <rect x="420" y="160" width="40" height="30" fill="#f2c4ce"/><path d="M440 160 v30" stroke="#cfc2e8" stroke-width="4" fill="none"/><path d="M440 160 c-8 -12 -18 -4 0 0 c8 -12 18 -4 0 0" fill="#cfc2e8"/>
+            <rect x="600" y="132" width="44" height="30" rx="5" fill="#bcd6e8"/><circle cx="622" cy="147" r="9" fill="#fff"/><rect x="608" y="126" width="12" height="6" fill="#bcd6e8"/>
+          </g>
+          <g font-family="Caveat" font-size="17" fill="#7a6a85">
+            <text x="56" y="256">a beginning</text><text x="226" y="128">a leader</text><text x="402" y="150">a little shop</text><text x="582" y="120">a creator</text><text x="728" y="104">…?</text>
+          </g>
+        </svg>
+      </figure>
+      <div class="chapter-text center" data-chapter="5"></div>
+    </article>
+  </section>
+
+  <!-- ============================== MORE THAN ============================== -->
+  <section id="more-than" class="more-than" data-bg="#f8eedb" aria-labelledby="more-title">
+    <div class="room">
+      <figure class="scene room-scene">
+        <svg viewBox="0 0 420 340" role="img" aria-label="A cosy bedroom with warm sunlight through a window, plants and a comfortable chair">
+          <rect width="420" height="340" fill="#f7e8d2"/>
+          <rect y="250" width="420" height="90" fill="#e8d2b4"/>
+          <g class="sunbeam" opacity=".45"><path d="M150 40 L290 40 L420 300 L230 300Z" fill="#fff3c4"/></g>
+          <g filter="url(#rough)" stroke="#4a3b4f" stroke-width="2.4" stroke-linejoin="round">
+            <rect x="150" y="34" width="140" height="120" fill="#cfe3ef"/>
+            <path d="M220 34 v120 M150 94 h140" fill="none"/>
+            <path d="M140 34 q20 70 0 130 h-16 v-130z" fill="#f2c4ce"/><path d="M300 34 q-20 70 0 130 h16 v-130z" fill="#f2c4ce"/>
+            <rect x="140" y="154" width="160" height="10" fill="#d9b48a"/>
+            <!-- chair -->
+            <path d="M40 300 v-80 q0 -34 40 -34 h40 q40 0 40 34 v80" fill="#cfc2e8"/>
+            <rect x="30" y="236" width="140" height="40" rx="14" fill="#bfb0de"/>
+            <path d="M50 276 v30 M150 276 v30" fill="none"/>
+            <!-- plants -->
+            <path d="M330 300 h50 l-6 -40 h-38z" fill="#d9a07f"/>
+            <path d="M355 260 q-30 -40 -10 -70 M355 260 q10 -60 30 -70 M355 260 q-10 -30 -40 -30" fill="none" stroke="#7ea06e" stroke-width="4"/>
+            <path d="M232 152 h26 l-3 -14 h-20z" fill="#d9a07f"/>
+            <path d="M245 138 q-6 -16 -16 -18 M245 138 q4 -16 14 -20" fill="none" stroke="#7ea06e" stroke-width="3"/>
+            <!-- lamp & books -->
+            <path d="M300 250 v-60 M285 190 h30 l-8 -26 h-14z" fill="#f3dd9b"/>
+            <rect x="260" y="236" width="30" height="8" fill="#e79aab"/><rect x="264" y="228" width="24" height="8" fill="#bcd6e8"/>
+            <!-- mug on chair arm -->
+            <rect x="150" y="222" width="16" height="16" rx="3" fill="#fff"/>
+          </g>
+          <path d="M154 216 q4 -8 0 -14 M162 216 q4 -8 0 -14" stroke="#b0a0b8" stroke-width="1.6" fill="none" class="steam"/>
+          <ellipse cx="200" cy="318" rx="140" ry="14" fill="#e3c7a4"/>
+        </svg>
+        <button class="hidden-star" data-star="3" style="left:58%;top:42%" aria-label="A tiny hidden star"><svg viewBox="0 0 24 24"><use href="#tiny-star" width="24" height="24"/></svg></button>
+      </figure>
+      <div class="conversation">
+        <h2 id="more-title" class="display caps"></h2>
+        <p class="lede intro" id="more-intro"></p>
+        <ol id="convo" class="convo" aria-live="polite"></ol>
+        <div id="convo-replies" class="replies"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== GARDEN ============================== -->
+  <section id="garden" class="garden-section" data-bg="#eef3e6" aria-labelledby="garden-title">
+    <header class="section-head center">
+      <p class="eyebrow">grow something</p>
+      <h2 id="garden-title" class="display">The Happiness Garden</h2>
+      <p class="lede">Plant a seed, water it, and see what it has to say. There are a few little secrets out here too.</p>
+    </header>
+    <div class="garden-tools" role="radiogroup" aria-label="Garden tool">
+      <button class="tool is-on" role="radio" aria-checked="true" data-tool="seed">🌱 <span>seeds</span></button>
+      <button class="tool" role="radio" aria-checked="false" data-tool="water">💧 <span>watering can</span></button>
+    </div>
+    <div id="garden-stage" class="garden-stage">
+      <svg class="garden-bg" viewBox="0 0 1000 520" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="gsky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d7e8f3"/><stop offset="1" stop-color="#fbf1dc"/></linearGradient></defs>
+        <rect width="1000" height="520" fill="url(#gsky)"/>
+        <circle id="garden-sun" cx="860" cy="90" r="46" fill="#f9e3a1"/>
+        <path id="garden-rainbow" d="M140 330 A360 300 0 0 1 860 330" fill="none" stroke="url(#rainbowg)" stroke-width="26" opacity="0"/>
+        <defs><linearGradient id="rainbowg"><stop offset="0" stop-color="#f2c4ce"/><stop offset=".33" stop-color="#f3dd9b"/><stop offset=".66" stop-color="#b9cfae"/><stop offset="1" stop-color="#cfc2e8"/></linearGradient></defs>
+        <path d="M0 300 Q250 240 500 280 T1000 260 V520 H0Z" fill="#c7d9b8"/>
+        <path d="M0 360 Q300 330 600 352 T1000 344 V520 H0Z" fill="#b2c9a1"/>
+        <g stroke="#a3876a" stroke-width="5" fill="#d9bf9b">
+          <path d="M20 330 v-50 l10 -12 10 12 v50z M80 326 v-50 l10 -12 10 12 v50z M900 316 v-50 l10 -12 10 12 v50z M960 318 v-50 l10 -12 10 12 v50z"/>
+          <path d="M20 300 h80 M900 290 h80" fill="none"/>
+        </g>
+      </svg>
+      <div id="garden-plots" class="garden-plots"></div>
+      <button class="critter snail" data-secret="snail" aria-label="A little snail">
+        <svg viewBox="0 0 60 40"><path d="M6 34 h40 q8 0 10 -8" fill="#e8d3b0" stroke="#4a3b4f" stroke-width="2"/><circle cx="26" cy="22" r="13" fill="#d9a07f" stroke="#4a3b4f" stroke-width="2"/><path d="M26 22 m-6 0 a6 6 0 1 1 6 6" fill="none" stroke="#4a3b4f" stroke-width="2"/><path d="M50 26 l4 -12 M54 26 l6 -10" stroke="#4a3b4f" stroke-width="2"/></svg>
+      </button>
+      <button class="critter stone" data-secret="stone" aria-label="A smooth stone — maybe something's under it">
+        <svg viewBox="0 0 60 34"><ellipse cx="30" cy="20" rx="26" ry="12" fill="#c7c2bb" stroke="#4a3b4f" stroke-width="2"/><path d="M14 16 q8 -6 16 -4" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/></svg>
+      </button>
+      <button class="critter ladybug" data-secret="ladybug" aria-label="A ladybug">
+        <svg viewBox="0 0 30 30"><circle cx="15" cy="17" r="10" fill="#e46a6a" stroke="#4a3b4f" stroke-width="2"/><path d="M15 7 v20" stroke="#4a3b4f" stroke-width="1.6"/><circle cx="15" cy="7" r="4" fill="#4a3b4f"/><circle cx="10" cy="15" r="2" fill="#4a3b4f"/><circle cx="20" cy="19" r="2" fill="#4a3b4f"/><circle cx="11" cy="22" r="1.6" fill="#4a3b4f"/></svg>
+      </button>
+      <button class="hidden-star" data-star="4" style="left:3%;bottom:6%" aria-label="A tiny hidden star"><svg viewBox="0 0 24 24"><use href="#tiny-star" width="24" height="24"/></svg></button>
+      <div id="butterflies" aria-hidden="true"></div>
+      <div id="garden-note" class="garden-note" role="status" aria-live="polite" hidden></div>
+    </div>
+    <p class="garden-foot"><span id="garden-progress" class="hand"></span> <button id="garden-reset" class="link-btn" type="button">start a new season</button></p>
+  </section>
+
+  <!-- ============================== SMILE ============================== -->
+  <section id="smile" class="smile" data-bg="#fdf3d8" aria-labelledby="smile-title">
+    <h2 id="smile-title" class="visually-hidden">The little happiness button</h2>
+    <div class="smile-wrap">
+      <button id="smile-btn" class="smile-btn" type="button">
+        <span class="smile-face" aria-hidden="true">
+          <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="#f3dd9b" stroke="#4a3b4f" stroke-width="3"/><circle cx="29" cy="34" r="3.5" fill="#4a3b4f"/><circle cx="51" cy="34" r="3.5" fill="#4a3b4f"/><path class="mouth" d="M27 48 q13 12 26 0" fill="none" stroke="#4a3b4f" stroke-width="3" stroke-linecap="round"/><circle cx="22" cy="46" r="5" fill="#f2c4ce" opacity=".8"/><circle cx="58" cy="46" r="5" fill="#f2c4ce" opacity=".8"/></svg>
+        </span>
+        <span class="smile-label">I COULD USE A LITTLE SMILE.</span>
+      </button>
+      <div id="smile-card" class="smile-card" aria-live="polite" hidden>
+        <p class="smile-kind hand"></p>
+        <p class="smile-text"></p>
+        <div class="smile-extra"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== PLAYGROUND ============================== -->
+  <section id="playground" class="playground" data-bg="#eceaf7" aria-labelledby="play-title">
+    <header class="section-head center">
+      <p class="eyebrow">no scores that matter</p>
+      <h2 id="play-title" class="display">The Playground</h2>
+    </header>
+    <div class="game-tabs" role="tablist" aria-label="Games">
+      <button role="tab" class="game-tab" aria-selected="true" data-game="stars">catch stars</button>
+      <button role="tab" class="game-tab" aria-selected="false" data-game="cat">feed the cat</button>
+      <button role="tab" class="game-tab" aria-selected="false" data-game="clouds">pop clouds</button>
+      <button role="tab" class="game-tab" aria-selected="false" data-game="memory">memory</button>
+      <button role="tab" class="game-tab" aria-selected="false" data-game="wish">make a wish</button>
+      <button role="tab" class="game-tab" aria-selected="false" data-game="hamper">build a hamper</button>
+    </div>
+    <div class="game-board">
+      <div class="game" data-panel="stars" role="tabpanel">
+        <p class="game-help">Move the basket (drag, or use ← →) and catch the falling stars.</p>
+        <div class="canvas-wrap"><canvas id="stars-canvas" aria-label="Catch falling stars game"></canvas>
+          <div class="overlay" id="stars-overlay"><button class="btn" id="stars-start">start ✦</button></div></div>
+        <p class="game-status" id="stars-status" aria-live="polite"></p>
+      </div>
+      <div class="game" data-panel="cat" role="tabpanel" hidden>
+        <p class="game-help">This is Mochi. Mochi is hungry. Mochi is always hungry. Tap a treat — or pet her.</p>
+        <div class="cat-room">
+          <button id="cat" class="cat" type="button" aria-label="Pet Mochi the cat">
+            <svg viewBox="0 0 220 200" aria-hidden="true">
+              <ellipse cx="110" cy="186" rx="80" ry="10" fill="#d9c7e8" opacity=".6"/>
+              <g stroke="#4a3b4f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+                <path class="cat-tail" d="M160 170 q50 -10 40 -60 q-4 -16 -14 -10" fill="none" stroke-width="10"/>
+                <path class="cat-tail" d="M160 170 q50 -10 40 -60 q-4 -16 -14 -10" fill="none" stroke="#f6d9b8" stroke-width="5"/>
+                <path d="M50 182 q-4 -70 60 -76 q64 6 60 76z" fill="#f6d9b8"/>
+                <g class="cat-head">
+                  <path d="M58 64 l6 -44 30 26 M162 64 l-6 -44 -30 26" fill="#f6d9b8"/>
+                  <path d="M66 34 l14 16 M154 34 l-14 16" stroke="#f2c4ce" stroke-width="4"/>
+                  <ellipse cx="110" cy="74" rx="56" ry="46" fill="#f6d9b8"/>
+                  <g class="cat-eyes"><circle cx="88" cy="70" r="6" fill="#4a3b4f"/><circle cx="132" cy="70" r="6" fill="#4a3b4f"/></g>
+                  <path class="cat-eyes-closed" d="M80 72 q8 6 16 0 M124 72 q8 6 16 0" fill="none" opacity="0"/>
+                  <path d="M106 84 h8 l-4 5z" fill="#e79aab"/>
+                  <path class="cat-mouth" d="M100 94 q5 5 10 0 q5 5 10 0" fill="none"/>
+                  <path d="M60 86 h-26 M62 94 l-24 6 M160 86 h26 M158 94 l24 6" stroke-width="1.6"/>
+                  <circle cx="76" cy="88" r="7" fill="#f2c4ce" stroke="none" opacity=".7"/><circle cx="144" cy="88" r="7" fill="#f2c4ce" stroke="none" opacity=".7"/>
+                </g>
+              </g>
+            </svg>
+          </button>
+          <div class="cat-bubble hand" id="cat-bubble" aria-live="polite">mrrp?</div>
+          <div class="hearts" id="cat-hearts" aria-hidden="true"></div>
+        </div>
+        <div class="meter"><span class="meter-label hand">tummy</span><div class="meter-bar"><div id="cat-meter"></div></div></div>
+        <div class="treats" id="treats"></div>
+      </div>
+      <div class="game" data-panel="clouds" role="tabpanel" hidden>
+        <p class="game-help">Tap the clouds to pop them. Some of them have something inside.</p>
+        <div class="cloud-sky" id="cloud-sky"><p class="cloud-count hand" id="cloud-count" aria-live="polite"></p></div>
+      </div>
+      <div class="game" data-panel="memory" role="tabpanel" hidden>
+        <p class="game-help">Find the matching pairs. Take your time — there's no clock.</p>
+        <div class="memory-grid" id="memory-grid"></div>
+        <p class="game-status" id="memory-status" aria-live="polite"></p>
+        <button class="link-btn" id="memory-reset" type="button">shuffle again</button>
+      </div>
+      <div class="game" data-panel="wish" role="tabpanel" hidden>
+        <p class="game-help">Write a wish (or just think it). When you're ready, let it go up to the sky. <br><span class="hand">nothing you type here is saved or sent anywhere — it's just between you and the sky.</span></p>
+        <div class="wish-sky" id="wish-sky"><canvas id="wish-canvas" aria-hidden="true"></canvas></div>
+        <form id="wish-form" class="wish-form">
+          <label for="wish-input" class="visually-hidden">Your wish</label>
+          <input id="wish-input" type="text" maxlength="120" placeholder="I wish…" autocomplete="off">
+          <button class="btn" type="submit">release the star ✦</button>
+        </form>
+        <p class="game-status" id="wish-status" aria-live="polite"></p>
+      </div>
+      <div class="game" data-panel="hamper" role="tabpanel" hidden>
+        <p class="game-help">The hamper workshop lives in Chapter Four, inside the little shop.</p>
+        <button class="btn" type="button" data-goto="hamper">take me to the workshop →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== LETTERS ============================== -->
+  <section id="letters" class="letters" data-bg="#f3e6d4" aria-labelledby="letters-title">
+    <header class="section-head center">
+      <p class="eyebrow">for whenever you need one</p>
+      <h2 id="letters-title" class="display">The Letter Library</h2>
+      <p class="lede">Each envelope is sealed for a different kind of day. Open whichever one fits — and open them again whenever you like.</p>
+    </header>
+    <div class="bookcase">
+      <div id="envelopes" class="envelopes"></div>
+      <div class="shelf"></div>
+      <button class="hidden-star" data-star="5" style="right:4%;bottom:2px" aria-label="A tiny hidden star"><svg viewBox="0 0 24 24"><use href="#tiny-star" width="24" height="24"/></svg></button>
+    </div>
+  </section>
+
+  <!-- ============================== STUDIO ============================== -->
+  <section id="studio" class="studio" data-bg="#eef0f6" aria-labelledby="studio-title">
+    <header class="section-head center">
+      <p class="eyebrow">ring light on, coffee nearby</p>
+      <h2 id="studio-title" class="display">The Creator's Corner</h2>
+      <p class="lede">Her little studio. The things she's made, all in one place.</p>
+    </header>
+    <div class="studio-room">
+      <div class="corkboard">
+        <p class="pin-note hand">now showing ✦</p>
+        <div class="yt-lite" id="yt-studio" data-id="" role="region" aria-label="Her YouTube Short, featured"></div>
+        <div class="studio-links" id="studio-links"></div>
+      </div>
+      <div class="more-videos">
+        <p class="hand more-title">more little adventures</p>
+        <div id="video-grid" class="video-grid"></div>
+      </div>
+      <button class="hidden-star" data-star="6" style="left:2%;top:-6px" aria-label="A tiny hidden star"><svg viewBox="0 0 24 24"><use href="#tiny-star" width="24" height="24"/></svg></button>
+    </div>
+  </section>
+
+  <!-- ============================== ENDING ============================== -->
+  <section id="ending" class="ending" data-bg="#2f2b4d" aria-labelledby="ending-title">
+    <svg class="ending-scene" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs><linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f1d38"/><stop offset=".7" stop-color="#3d3866"/><stop offset="1" stop-color="#5d5788"/></linearGradient></defs>
+      <rect width="1200" height="900" fill="url(#night)"/>
+      <g id="night-stars"></g>
+      <circle cx="220" cy="160" r="40" fill="#fff4d6"/><circle cx="238" cy="148" r="38" fill="#1f1d38"/>
+      <path d="M0 720 Q300 640 600 690 T1200 680 V900 H0Z" fill="#2c3a3a"/>
+      <path d="M0 780 Q400 740 800 770 T1200 760 V900 H0Z" fill="#253131"/>
+      <use href="#cottage" transform="translate(690 770) scale(.62)"/>
+      <g id="ending-fireflies"></g>
+    </svg>
+    <button class="hidden-star on-dark" data-star="7" style="right:12%;top:12%" aria-label="A tiny hidden star"><svg viewBox="0 0 24 24"><use href="#tiny-star" width="24" height="24"/></svg></button>
+    <div class="ending-text" id="ending-text"><h2 id="ending-title" class="visually-hidden">Goodnight</h2></div>
+    <div class="photo-slot ending-photo" data-photo="ending"></div>
+    <footer class="credits hand">made by hand, for you ♡ <button class="link-btn light" id="replay-btn" type="button">see the entrance again</button></footer>
+  </section>
+</main>
+
+<!-- ============================== OVERLAYS ============================== -->
+<div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-paper" tabindex="-1">
+    <button class="modal-close" type="button" data-close aria-label="Close">×</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<div id="secret" class="secret" role="dialog" aria-modal="true" aria-labelledby="secret-title" hidden>
+  <canvas id="secret-canvas" aria-hidden="true"></canvas>
+  <div class="secret-text" id="secret-text"><h2 id="secret-title" class="visually-hidden">The secret constellation</h2></div>
+  <button class="btn secret-close" type="button" id="secret-close">back to the little world</button>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<div id="daily-layer" class="daily-layer" aria-hidden="true"></div>
+
+<script src="js/content.js"></script>
+<script src="js/util.js"></script>
+<script src="js/garden.js"></script>
+<script src="js/hamper.js"></script>
+<script src="js/games.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
