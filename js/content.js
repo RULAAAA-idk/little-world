@@ -491,8 +491,8 @@ window.KUNJ = {
      To swap it, replace the files in assets/video/.
      --------------------------------------------------------------- */
   montage: {
-    video: "assets/video/kunj-flashback.mp4",
-    poster: "assets/video/kunj-flashback-poster.jpg",
+    video: "assets/video/kunj-flashback-v2.mp4",
+    poster: "assets/video/kunj-flashback-v2-poster.jpg",
     button: "one more thing… ♡"
   },
 
