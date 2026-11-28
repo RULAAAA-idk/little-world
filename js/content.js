@@ -487,12 +487,12 @@ window.KUNJ = {
 
   /* ---------------------------------------------------------------
      THE STAR VIDEO — plays after she finds all 7 stars.
-     A 20-second cinematic edit of her photos and clips, set to the song (0:30–0:50).
+     A 20-second cinematic edit of her photos and clips, set to "Indrajaalam" (0:06–0:26).
      To swap it, replace the files in assets/video/.
      --------------------------------------------------------------- */
   montage: {
-    video: "assets/video/kunj-flashback-v2.mp4",
-    poster: "assets/video/kunj-flashback-v2-poster.jpg",
+    video: "assets/video/kunj-flashback-v3.mp4",
+    poster: "assets/video/kunj-flashback-v3-poster.jpg",
     button: "one more thing… ♡"
   },
 

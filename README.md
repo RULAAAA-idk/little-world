@@ -60,9 +60,9 @@ After editing, refresh the page. If you've deployed it, re-upload the folder.
 
 ## The star video
 
-Once she has found all 7 stars and the constellation message finishes, a **"one more thing… ♡"** button plays a 20-second film of her photos. It's cut to the song (0:30–0:50) with push-ins, glow transitions, lines that write themselves and a "KUNJ'S FLASHBACK" title card.
+Once she has found all 7 stars and the constellation message finishes, a **"one more thing… ♡"** button plays a 20-second film of her photos. It's cut to "Indrajaalam" (0:06–0:26) with push-ins, glow transitions, lines that write themselves and a "KUNJ'S FLASHBACK" title card.
 
-- File: `assets/video/kunj-flashback-v2.mp4`, with its cover image `kunj-flashback-poster.jpg`.
+- File: `assets/video/kunj-flashback-v3.mp4`, with its cover image `kunj-flashback-poster.jpg`.
 - To use a different film, replace that file and keep the same name, or change `montage.video` in `js/content.js`.
 
 ## Resetting progress (for testing)
